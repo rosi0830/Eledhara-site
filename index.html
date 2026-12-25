@@ -1,0 +1,784 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEDHARA — Where Ideas Become Creations</title>
+  <!-- Google Fonts: Jost (Light 300, Regular 400, Medium 500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B0D12',
+            charcoal: '#12161E',
+            champagne: '#D4AF6A',
+            offwhite: '#EAE6DF',
+            mutedslate: '#9A958C',
+          },
+          fontFamily: {
+            sans: ['Jost', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base luxury minimal refinements */
+    body {
+      background-color: #0B0D12;
+      color: #EAE6DF;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .gold-hairline {
+      border-color: rgba(212, 175, 106, 0.2);
+    }
+
+    .gold-hairline-hover:hover {
+      border-color: rgba(212, 175, 106, 0.6);
+    }
+
+    /* Subtle ambient hero radial glow */
+    .hero-glow {
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(212, 175, 106, 0.065) 0%,
+        rgba(11, 13, 18, 0) 65%
+      );
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0D12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 106, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 106, 0.45);
+    }
+
+    /* Modal transition */
+    #project-modal {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #project-modal.modal-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #project-modal.modal-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-midnight text-offwhite selection:bg-champagne/25 selection:text-offwhite">
+
+  <!-- 1. Sticky Minimal Navigation Bar -->
+  <header
+    id="navbar"
+    class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-midnight/80 backdrop-blur-md border-b border-[rgba(212,175,106,0.12)]"
+  >
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+      <!-- Balanced R S / ELEDHARA Logo -->
+      <a href="#hero" class="flex flex-col items-center leading-none group" aria-label="ELEDHARA Home">
+        <span class="text-champagne text-xs tracking-[0.55em] font-light pl-[0.55em] transition-opacity duration-300 group-hover:opacity-80">
+          RS
+        </span>
+        <span class="text-champagne text-sm sm:text-[15px] tracking-[0.36em] font-light mt-1 pl-[0.36em]">
+          ELEDHARA
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-[0.22em] text-mutedslate">
+        <a href="#about" class="hover:text-champagne transition-colors duration-200">About</a>
+        <a href="#creations" class="hover:text-champagne transition-colors duration-200">Creations</a>
+        <a href="#categories" class="hover:text-champagne transition-colors duration-200">Categories</a>
+        <a href="#contact" class="hover:text-champagne transition-colors duration-200">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden p-2 text-champagne focus:outline-none"
+        aria-label="Toggle Menu"
+        aria-expanded="false"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden bg-charcoal/95 backdrop-blur-lg border-b gold-hairline px-6 py-6"
+    >
+      <nav class="flex flex-col space-y-5 text-center text-xs uppercase tracking-[0.25em] text-offwhite/85">
+        <a href="#about" class="mobile-link py-1 hover:text-champagne transition-colors">About</a>
+        <a href="#creations" class="mobile-link py-1 hover:text-champagne transition-colors">Creations</a>
+        <a href="#categories" class="mobile-link py-1 hover:text-champagne transition-colors">Categories</a>
+        <a href="#contact" class="mobile-link py-1 hover:text-champagne transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Full-Height Hero Section -->
+  <section
+    id="hero"
+    class="relative min-h-screen flex items-center justify-center pt-20 px-6 sm:px-10 hero-glow overflow-hidden"
+  >
+    <!-- Delicate background geometric linework -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.07]">
+      <svg class="w-[540px] h-[540px] sm:w-[760px] sm:h-[760px] text-champagne" viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.5" />
+        <circle cx="200" cy="200" r="130" stroke="currentColor" stroke-width="0.4" stroke-dasharray="2 6" />
+        <line x1="200" y1="0" x2="200" y2="400" stroke="currentColor" stroke-width="0.35" />
+        <line x1="0" y1="200" x2="400" y2="200" stroke="currentColor" stroke-width="0.35" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
+      <!-- Centered Balanced Display Mark -->
+      <div class="mb-6 flex flex-col items-center select-none">
+        <span class="text-champagne text-lg sm:text-2xl tracking-[0.7em] font-light pl-[0.7em] mb-3 sm:mb-4">
+          R S
+        </span>
+        <h1 class="text-champagne text-4xl sm:text-6xl md:text-7xl tracking-[0.35em] font-light pl-[0.35em]">
+          ELEDHARA
+        </h1>
+      </div>
+
+      <!-- Thin divider line -->
+      <div class="w-16 h-[1px] bg-champagne/40 my-6"></div>
+
+      <!-- Tagline -->
+      <p class="text-xs sm:text-sm uppercase tracking-[0.32em] text-offwhite/90 font-light mb-6">
+        WHERE IDEAS BECOME CREATIONS.
+      </p>
+
+      <!-- Short 2-line intro -->
+      <p class="max-w-xl text-sm sm:text-base text-mutedslate leading-relaxed font-light mb-12">
+        A refined studio dedicated to art, handcrafted DIY, thoughtful design, and creative innovation—transforming quiet concepts into timeless works.
+      </p>
+
+      <!-- Minimal CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full sm:w-auto">
+        <a
+          href="#creations"
+          class="w-full sm:w-auto px-9 py-3.5 text-xs uppercase tracking-[0.22em] text-champagne border border-champagne/70 hover:border-champagne hover:bg-champagne/10 transition-all duration-300 rounded-sm"
+        >
+          Explore Creations
+        </a>
+        <a
+          href="#contact"
+          class="w-full sm:w-auto px-9 py-3.5 text-xs uppercase tracking-[0.22em] text-midnight bg-champagne hover:bg-champagne/90 transition-all duration-300 rounded-sm"
+        >
+          Start a Project
+        </a>
+      </div>
+    </div>
+
+    <!-- Subtle scroll cue -->
+    <a
+      href="#categories"
+      aria-label="Scroll down to categories"
+      class="hidden sm:flex flex-col items-center gap-2 absolute bottom-10 left-1/2 -translate-x-1/2 text-champagne/50 hover:text-champagne transition-colors"
+    >
+      <span class="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
+      <span class="w-[1px] h-8 bg-champagne/40"></span>
+    </a>
+  </section>
+
+  <!-- 3. Creative Pillars / Categories Section -->
+  <section id="categories" class="py-24 sm:py-32 px-6 sm:px-10 border-t border-[rgba(212,175,106,0.1)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-16 sm:mb-20">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-3">Our Disciplines</p>
+        <h2 class="text-2xl sm:text-4xl font-light uppercase tracking-[0.22em] text-offwhite">
+          Creative Pillars
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Pillar 1 -->
+        <div class="bg-charcoal border gold-hairline gold-hairline-hover rounded-sm p-8 sm:p-10 transition-all duration-300 group">
+          <div class="w-12 h-12 mb-8 text-champagne opacity-85 group-hover:opacity-100 transition-opacity">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="24" cy="24" r="18" />
+              <path d="M14 34L34 14" />
+              <rect x="19" y="19" width="10" height="10" transform="rotate(45 24 24)" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-light uppercase tracking-[0.18em] text-offwhite mb-4">
+            Art &amp; Design
+          </h3>
+          <p class="text-sm text-mutedslate leading-relaxed font-light">
+            Minimalist visual compositions, bespoke editorial concepts, and sculptural art studies crafted with precision, balance, and enduring restraint.
+          </p>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="bg-charcoal border gold-hairline gold-hairline-hover rounded-sm p-8 sm:p-10 transition-all duration-300 group">
+          <div class="w-12 h-12 mb-8 text-champagne opacity-85 group-hover:opacity-100 transition-opacity">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M24 8L38 16V32L24 40L10 32V16L24 8Z" />
+              <path d="M24 24V40" />
+              <path d="M24 24L38 16" />
+              <path d="M24 24L10 16" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-light uppercase tracking-[0.18em] text-offwhite mb-4">
+            Handcrafted DIY
+          </h3>
+          <p class="text-sm text-mutedslate leading-relaxed font-light">
+            Tactile maker projects, custom home accents, and artisanal builds that elevate everyday materials into refined personal statements.
+          </p>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="bg-charcoal border gold-hairline gold-hairline-hover rounded-sm p-8 sm:p-10 transition-all duration-300 group">
+          <div class="w-12 h-12 mb-8 text-champagne opacity-85 group-hover:opacity-100 transition-opacity">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2">
+              <circle cx="24" cy="24" r="6" />
+              <path d="M24 6V14M24 34V42M6 24H14M34 24H42" />
+              <path d="M11.3 11.3L16.9 16.9M31.1 31.1L36.7 36.7M36.7 11.3L31.1 16.9M16.9 31.1L11.3 36.7" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-light uppercase tracking-[0.18em] text-offwhite mb-4">
+            Innovation &amp; Projects
+          </h3>
+          <p class="text-sm text-mutedslate leading-relaxed font-light">
+            Experimental prototypes, interactive creative explorations, and multidisciplinary concepts bridging traditional craft with modern ingenuity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Featured Creations / Portfolio Gallery -->
+  <section id="creations" class="py-24 sm:py-32 px-6 sm:px-10 border-t border-[rgba(212,175,106,0.1)]">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-3">Selected Works</p>
+          <h2 class="text-2xl sm:text-4xl font-light uppercase tracking-[0.22em] text-offwhite">
+            Featured Creations
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div id="filter-bar" class="flex flex-wrap gap-2 sm:gap-3">
+          <button data-filter="All" class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] border border-champagne text-midnight bg-champagne rounded-sm transition-all">
+            All
+          </button>
+          <button data-filter="Art" class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] border gold-hairline text-mutedslate hover:text-champagne hover:border-champagne/50 rounded-sm transition-all">
+            Art
+          </button>
+          <button data-filter="Crafts" class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] border gold-hairline text-mutedslate hover:text-champagne hover:border-champagne/50 rounded-sm transition-all">
+            Crafts
+          </button>
+          <button data-filter="Design" class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] border gold-hairline text-mutedslate hover:text-champagne hover:border-champagne/50 rounded-sm transition-all">
+            Design
+          </button>
+          <button data-filter="DIY" class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] border gold-hairline text-mutedslate hover:text-champagne hover:border-champagne/50 rounded-sm transition-all">
+            DIY
+          </button>
+          <button data-filter="Innovation" class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] border gold-hairline text-mutedslate hover:text-champagne hover:border-champagne/50 rounded-sm transition-all">
+            Innovation
+          </button>
+        </div>
+      </div>
+
+      <!-- Portfolio Grid (populated & filtered via JS) -->
+      <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Cards rendered by script -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. About / Philosophy Section -->
+  <section id="about" class="py-24 sm:py-32 px-6 sm:px-10 border-t border-[rgba(212,175,106,0.1)] bg-charcoal/40">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-5">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-4">Philosophy</p>
+        <h2 class="text-2xl sm:text-4xl font-light uppercase tracking-[0.2em] text-offwhite leading-snug mb-6">
+          Where Quiet Thought Meets Tangible Form.
+        </h2>
+        <div class="w-12 h-[1px] bg-champagne/50"></div>
+      </div>
+
+      <!-- Right Narrative Column -->
+      <div class="lg:col-span-7 space-y-6 text-sm sm:text-base text-mutedslate font-light leading-relaxed">
+        <p>
+          <span class="text-offwhite tracking-wide">ELEDHARA</span> was founded on a simple conviction: the most compelling creations begin as fleeting sparks of curiosity and take shape through patience, intention, and craft.
+        </p>
+        <p>
+          Whether exploring fine art, designing minimalist objects, building handcrafted DIY pieces, or prototyping innovative ideas, we embrace clean lines, honest materials, and understated elegance—stripping away the excess so the idea itself stands front and center.
+        </p>
+        <div class="pt-4 grid grid-cols-3 gap-6 border-t gold-hairline">
+          <div>
+            <p class="text-champagne text-xl sm:text-2xl font-light tracking-wider">01</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-offwhite/80 mt-1">Conceive</p>
+          </div>
+          <div>
+            <p class="text-champagne text-xl sm:text-2xl font-light tracking-wider">02</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-offwhite/80 mt-1">Craft</p>
+          </div>
+          <div>
+            <p class="text-champagne text-xl sm:text-2xl font-light tracking-wider">03</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-offwhite/80 mt-1">Refine</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact / Inquiry Section -->
+  <section id="contact" class="py-24 sm:py-32 px-6 sm:px-10 border-t border-[rgba(212,175,106,0.1)]">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-12 sm:mb-14">
+        <p class="text-[11px] uppercase tracking-[0.35em] text-champagne mb-3">Collaborate</p>
+        <h2 class="text-2xl sm:text-4xl font-light uppercase tracking-[0.22em] text-offwhite mb-4">
+          Start a Project
+        </h2>
+        <p class="text-sm text-mutedslate font-light">
+          Have a creative concept, custom craft inquiry, or collaboration in mind? Share your idea with us.
+        </p>
+      </div>
+
+      <form id="contact-form" novalidate class="bg-charcoal border gold-hairline rounded-sm p-8 sm:p-10 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-[11px] uppercase tracking-[0.22em] text-mutedslate mb-2">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Your name"
+              class="w-full bg-midnight/80 border gold-hairline focus:border-champagne rounded-sm px-4 py-3 text-sm text-offwhite placeholder:text-mutedslate/50 outline-none transition-colors"
+            />
+          </div>
+          <div>
+            <label for="email" class="block text-[11px] uppercase tracking-[0.22em] text-mutedslate mb-2">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              class="w-full bg-midnight/80 border gold-hairline focus:border-champagne rounded-sm px-4 py-3 text-sm text-offwhite placeholder:text-mutedslate/50 outline-none transition-colors"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="message" class="block text-[11px] uppercase tracking-[0.22em] text-mutedslate mb-2">
+            Project Idea / Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            placeholder="Tell us about your idea, timeline, or creative vision..."
+            class="w-full bg-midnight/80 border gold-hairline focus:border-champagne rounded-sm px-4 py-3 text-sm text-offwhite placeholder:text-mutedslate/50 outline-none transition-colors resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Inline feedback box -->
+        <div id="form-feedback" class="hidden text-xs tracking-wide px-4 py-3 rounded-sm border"></div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 text-xs uppercase tracking-[0.25em] text-midnight bg-champagne hover:bg-champagne/90 transition-colors rounded-sm font-normal"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 7. Minimal Footer -->
+  <footer class="py-16 px-6 sm:px-10 border-t gold-hairline bg-midnight text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center">
+      <!-- Centered R S / ELEDHARA Mark -->
+      <a href="#hero" class="flex flex-col items-center leading-none mb-5" aria-label="Back to top">
+        <span class="text-champagne text-xs tracking-[0.6em] font-light pl-[0.6em]">R S</span>
+        <span class="text-champagne text-lg tracking-[0.36em] font-light mt-1.5 pl-[0.36em]">ELEDHARA</span>
+      </a>
+
+      <p class="text-[11px] uppercase tracking-[0.3em] text-mutedslate mb-8">
+        Where Ideas Become Creations.
+      </p>
+
+      <!-- Subtle Social Links -->
+      <div class="flex items-center space-x-8 text-[11px] uppercase tracking-[0.22em] text-mutedslate mb-8">
+        <a href="#contact" class="hover:text-champagne transition-colors">Instagram</a>
+        <a href="#contact" class="hover:text-champagne transition-colors">Pinterest</a>
+        <a href="#contact" class="hover:text-champagne transition-colors">Behance</a>
+      </div>
+
+      <p class="text-[11px] tracking-[0.15em] text-mutedslate/70">
+        © 2026 ELEDHARA. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div
+    id="project-modal"
+    class="modal-hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-midnight/85 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="relative w-full max-w-2xl bg-charcoal border gold-hairline rounded-sm overflow-hidden shadow-2xl">
+      <!-- Close Button -->
+      <button
+        id="modal-close-btn"
+        type="button"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center rounded-full bg-midnight/70 border gold-hairline text-champagne hover:bg-champagne hover:text-midnight transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Visual Header -->
+      <div id="modal-visual" class="h-52 sm:h-64 w-full bg-midnight flex items-center justify-center border-b gold-hairline"></div>
+
+      <!-- Content Body -->
+      <div class="p-7 sm:p-9">
+        <p id="modal-category" class="text-[11px] uppercase tracking-[0.3em] text-champagne mb-2"></p>
+        <h3 id="modal-title" class="text-2xl font-light uppercase tracking-[0.15em] text-offwhite mb-4"></h3>
+        <p id="modal-description" class="text-sm text-mutedslate leading-relaxed font-light mb-6"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t gold-hairline text-xs">
+          <div>
+            <span class="block uppercase tracking-[0.2em] text-champagne/80 mb-1">Materials / Focus</span>
+            <span id="modal-materials" class="text-offwhite/85 font-light"></span>
+          </div>
+          <div>
+            <span class="block uppercase tracking-[0.2em] text-champagne/80 mb-1">Year</span>
+            <span id="modal-year" class="text-offwhite/85 font-light"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // Curated Portfolio Data with tasteful inline SVG luxury visuals
+    const projects = [
+      {
+        id: 1,
+        title: 'Solstice Study No. 4',
+        category: 'Art',
+        year: '2026',
+        materials: 'Matte ink, gold leaf on textured obsidian cotton paper',
+        summary: 'Minimalist geometric relief exploring balance, negative space, and quiet metallic reflection.',
+        description:
+          'Solstice Study No. 4 investigates how restrained champagne gold linework interacts with deep midnight pigment. Designed for serene interior spaces, the piece shifts subtly as natural light moves across the room.',
+        svg: `
+          <svg class="w-40 h-40 text-champagne" viewBox="0 0 160 160" fill="none">
+            <circle cx="80" cy="80" r="56" stroke="currentColor" stroke-width="0.9" opacity="0.85" />
+            <circle cx="80" cy="80" r="34" stroke="currentColor" stroke-width="0.6" opacity="0.5" />
+            <line x1="20" y1="80" x2="140" y2="80" stroke="currentColor" stroke-width="0.6" opacity="0.6" />
+            <circle cx="80" cy="80" r="4" fill="currentColor" />
+          </svg>
+        `,
+      },
+      {
+        id: 2,
+        title: 'Fluted Brass Vessel',
+        category: 'Crafts',
+        year: '2025',
+        materials: 'Hand-finished brass wire, blackened stoneware clay',
+        summary: 'Sculptural tabletop vessel uniting hand-thrown matte ceramic with delicate metallic accents.',
+        description:
+          'Each vessel is shaped in small batches with vertical fluting that catches ambient evening light. Finished with a soft satin mineral glaze and subtle brushed gold rim detailing.',
+        svg: `
+          <svg class="w-40 h-40 text-champagne" viewBox="0 0 160 160" fill="none">
+            <path d="M58 30H102L112 128H48L58 30Z" stroke="currentColor" stroke-width="0.9" />
+            <line x1="70" y1="30" x2="64" y2="128" stroke="currentColor" stroke-width="0.5" opacity="0.5" />
+            <line x1="80" y1="30" x2="80" y2="128" stroke="currentColor" stroke-width="0.5" opacity="0.5" />
+            <line x1="90" y1="30" x2="96" y2="128" stroke="currentColor" stroke-width="0.5" opacity="0.5" />
+          </svg>
+        `,
+      },
+      {
+        id: 3,
+        title: 'Nocturne Editorial System',
+        category: 'Design',
+        year: '2026',
+        materials: 'Typography, modular grid system, digital brand identity',
+        summary: 'A refined monochrome and gold visual language built for modern creative portfolios.',
+        description:
+          'Created with wide letter-spacing, thin geometric sans-serif proportions, and disciplined negative space, this design framework keeps visual storytelling effortless across mobile and desktop displays.',
+        svg: `
+          <svg class="w-40 h-40 text-champagne" viewBox="0 0 160 160" fill="none">
+            <rect x="34" y="34" width="92" height="92" stroke="currentColor" stroke-width="0.8" />
+            <line x1="34" y1="64" x2="126" y2="64" stroke="currentColor" stroke-width="0.5" opacity="0.6" />
+            <line x1="80" y1="64" x2="80" y2="126" stroke="currentColor" stroke-width="0.5" opacity="0.6" />
+            <rect x="48" y="80" width="18" height="32" stroke="currentColor" stroke-width="0.6" opacity="0.7" />
+          </svg>
+        `,
+      },
+      {
+        id: 4,
+        title: 'Shadowbox Wall Sconce',
+        category: 'DIY',
+        year: '2025',
+        materials: 'Stained walnut frame, translucent parchment, warm LED strip',
+        summary: 'An approachable weekend DIY lighting build that creates soft architectural wall glow.',
+        description:
+          'Designed to be constructed with minimal workshop tools, this minimalist sconce diffuses warm indirect light behind a recessed dark frame—transforming hallways and reading corners into calm retreats.',
+        svg: `
+          <svg class="w-40 h-40 text-champagne" viewBox="0 0 160 160" fill="none">
+            <rect x="52" y="28" width="56" height="104" stroke="currentColor" stroke-width="0.9" />
+            <rect x="64" y="42" width="32" height="76" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.7" />
+            <line x1="80" y1="28" x2="80" y2="132" stroke="currentColor" stroke-width="0.4" opacity="0.4" />
+          </svg>
+        `,
+      },
+      {
+        id: 5,
+        title: 'Kinetic Desk Pendulum',
+        category: 'Innovation',
+        year: '2026',
+        materials: 'Precision-cut aluminum, brass counterweight, low-friction pivot',
+        summary: 'A quiet kinetic sculpture illustrating harmonic motion through minimal engineering.',
+        description:
+          'Merging art with applied mechanics, this desktop prototype uses balanced concentric rings and whisper-quiet bearings to create a meditative focal point for creative workspaces.',
+        svg: `
+          <svg class="w-40 h-40 text-champagne" viewBox="0 0 160 160" fill="none">
+            <ellipse cx="80" cy="80" rx="58" ry="22" stroke="currentColor" stroke-width="0.7" opacity="0.75" />
+            <ellipse cx="80" cy="80" rx="58" ry="22" transform="rotate(60 80 80)" stroke="currentColor" stroke-width="0.7" opacity="0.75" />
+            <ellipse cx="80" cy="80" rx="58" ry="22" transform="rotate(120 80 80)" stroke="currentColor" stroke-width="0.7" opacity="0.75" />
+            <circle cx="80" cy="80" r="3.5" fill="currentColor" />
+          </svg>
+        `,
+      },
+      {
+        id: 6,
+        title: 'Monolith Bookends',
+        category: 'Crafts',
+        year: '2025',
+        materials: 'Cast charcoal concrete, cork base, chamfered gold inlay',
+        summary: 'Architectural desk companions balancing raw mineral texture with crisp metallic geometry.',
+        description:
+          'Poured in custom minimalist molds and sealed to a smooth matte finish, these bookends pair industrial durability with a subtle champagne-toned inlay along the interior bevel.',
+        svg: `
+          <svg class="w-40 h-40 text-champagne" viewBox="0 0 160 160" fill="none">
+            <polygon points="44,124 72,42 72,124" stroke="currentColor" stroke-width="0.9" />
+            <polygon points="116,124 88,42 88,124" stroke="currentColor" stroke-width="0.9" />
+            <line x1="34" y1="124" x2="126" y2="124" stroke="currentColor" stroke-width="0.6" opacity="0.6" />
+          </svg>
+        `,
+      },
+    ];
+
+    const gridEl = document.getElementById('projects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderProjects(filter = 'All') {
+      const filtered = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
+      gridEl.innerHTML = filtered
+        .map(
+          (project) => `
+          <article
+            data-id="${project.id}"
+            class="project-card cursor-pointer bg-charcoal border gold-hairline gold-hairline-hover rounded-sm overflow-hidden transition-all duration-300 group flex flex-col"
+          >
+            <div class="h-56 bg-midnight/90 border-b gold-hairline flex items-center justify-center relative overflow-hidden">
+              <div class="transition-transform duration-500 group-hover:scale-105">
+                ${project.svg}
+              </div>
+              <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.25em] text-champagne/80">
+                ${project.category}
+              </span>
+            </div>
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-light uppercase tracking-[0.16em] text-offwhite group-hover:text-champagne transition-colors mb-2.5">
+                  ${project.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-mutedslate font-light leading-relaxed">
+                  ${project.summary}
+                </p>
+              </div>
+              <div class="mt-6 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-champagne/80">
+                <span>View Details</span>
+                <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = Number(card.getAttribute('data-id'));
+          openModal(id);
+        });
+      });
+    }
+
+    // Filter click handlers
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => {
+          b.classList.remove('border-champagne', 'text-midnight', 'bg-champagne');
+          b.classList.add('gold-hairline', 'text-mutedslate');
+        });
+        btn.classList.remove('gold-hairline', 'text-mutedslate');
+        btn.classList.add('border-champagne', 'text-midnight', 'bg-champagne');
+        renderProjects(selected);
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('project-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalVisual = document.getElementById('modal-visual');
+    const modalCategory = document.getElementById('modal-category');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalMaterials = document.getElementById('modal-materials');
+    const modalYear = document.getElementById('modal-year');
+
+    function openModal(id) {
+      const project = projects.find((p) => p.id === id);
+      if (!project) return;
+      modalVisual.innerHTML = project.svg;
+      modalCategory.textContent = project.category;
+      modalTitle.textContent = project.title;
+      modalDescription.textContent = project.description;
+      modalMaterials.textContent = project.materials;
+      modalYear.textContent = project.year;
+      modal.classList.remove('modal-hidden');
+      modal.classList.add('modal-visible');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('modal-visible');
+      modal.classList.add('modal-hidden');
+      document.body.style.overflow = '';
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('modal-visible')) {
+        closeModal();
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIconOpen = document.getElementById('menu-icon-open');
+    const menuIconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden');
+      menuIconClose.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Contact Form Validation & Confirmation
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    function showFeedback(message, isError = false) {
+      formFeedback.textContent = message;
+      formFeedback.classList.remove(
+        'hidden',
+        'border-champagne/50',
+        'text-champagne',
+        'bg-champagne/10',
+        'border-red-400/50',
+        'text-red-300',
+        'bg-red-500/10'
+      );
+      if (isError) {
+        formFeedback.classList.add('border-red-400/50', 'text-red-300', 'bg-red-500/10');
+      } else {
+        formFeedback.classList.add('border-champagne/50', 'text-champagne', 'bg-champagne/10');
+      }
+    }
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name || !email || !message) {
+        showFeedback('Please complete your name, email, and project message.', true);
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        showFeedback('Please enter a valid email address.', true);
+        return;
+      }
+
+      showFeedback(`Thank you, ${name}. Your inquiry has been received—we look forward to connecting soon.`);
+      contactForm.reset();
+    });
+
+    // Initialize Portfolio Grid
+    renderProjects('All');
+  </script>
+</body>
+</html>
+```
